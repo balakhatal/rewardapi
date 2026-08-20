@@ -13,23 +13,36 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name="product")
 public class Product implements Serializable {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer pid;
 	
+	@NotEmpty(message="product name should present")
 	private String pname;
 	
+	@NotNull
 	private String pdesc;
 	
+	@NotNull
 	private Date pdate;
 	
+
+	@NotNull
 	private Double pprice;
 	
+	@NotNull
 	private Integer pqty;
 	
 	 @JsonIgnore

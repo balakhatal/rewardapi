@@ -16,6 +16,11 @@ import jakarta.persistence.Table;
 @Table(name="payment")
 public class Payment implements Serializable {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer p_id;

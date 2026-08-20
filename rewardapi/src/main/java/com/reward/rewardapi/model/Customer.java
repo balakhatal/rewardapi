@@ -7,6 +7,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 @Table(name="customer")
@@ -14,12 +17,21 @@ public class Customer implements Serializable {
 	
 	
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer cid;
 	
+	@NotNull
+	@NotEmpty(message="customer name must be present")
 	private String cname;
 	
+	@NotNull
+	@PositiveOrZero(message = "The price must be zero or positive")
 	private Integer crewardpoints;
 
 	

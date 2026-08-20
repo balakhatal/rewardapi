@@ -3,11 +3,16 @@ package com.reward.rewardapi.contoller;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,6 +27,8 @@ import com.reward.rewardapi.model.PurchasedProductMonth;
 import com.reward.rewardapi.service.CustomerService;
 import com.reward.rewardapi.service.PaymentService;
 import com.reward.rewardapi.service.ProductService;
+
+import jakarta.validation.Valid;
 
 @RestController
 public class ProductController {
@@ -39,8 +46,22 @@ public class ProductController {
 	static Integer rewardpointsDay=0;
 	
 	@PostMapping("/createProduct")
-	public ResponseEntity<Product> createProduct(@RequestBody Product product)
+	public ResponseEntity<?> createProduct(@Valid @RequestBody Product product, BindingResult bindingResult)
 	{
+		if(bindingResult.hasErrors())
+		{
+			 Map<String, String> errors = new HashMap<>();
+        
+       
+        for (FieldError error : bindingResult.getFieldErrors()) {
+            errors.put(error.getField(), error.getDefaultMessage());
+        }
+        
+       
+        return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
+		}
+        
+        
 		return productService.createProduct(product);
 		
 	}
@@ -116,27 +137,28 @@ public class ProductController {
 	{
 		Customer customerObj=customerService.findCustomerByName(cname);
 		
-		 SimpleDateFormat formatter = new SimpleDateFormat("yyyy-mm-dd");
+		 SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
 		
 		Date sdate=formatter.parse(Sdate);
+		
 		Date edate=formatter.parse(Edate);
 		
 		
 		List<Product> productObj=productService.findProductByCustomerNameAndStartDateAndEndDate(customerObj,sdate,edate);
 	
 		PurchasedProductMonth purchasedProduct=new PurchasedProductMonth();
-		if(productObj != null)
+		if(productObj != null && customerObj != null)
 		{
 			
 			
-			purchasedProduct.setCustomerName(customerObj.getCname());
+			purchasedProduct.setCustomerName(customerObj.getCname()!= null?customerObj.getCname():"");
 			purchasedProduct.setCustomerRewardPoints(customerObj.getCrewardpoints());
 			purchasedProduct.setProductList(productObj);
 			
 		}
 		else
 		{
-			purchasedProduct.setCustomerName(customerObj.getCname());
+			purchasedProduct.setCustomerName("");
 			purchasedProduct.setCustomerRewardPoints(0);
 		}
 		

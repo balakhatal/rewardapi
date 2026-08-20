@@ -60,11 +60,14 @@ public class ProductServiceImpl implements ProductService {
 	public List<Product> findProductByCustomerNameAndStartDateAndEndDate(Customer customerObj, Date sdate, Date edate) {
 		// TODO Auto-generated method stub
 
-		String JPQL="SELECT p FROM Product p where p.customer= :customerObj";
+		String JPQL="SELECT p FROM Product p where p.customer= :customerObj and p.pdate >= :sdate and p.pdate <= :edate";
 		
 		TypedQuery<Product> query = entityManager.createQuery(JPQL,Product.class);
 		
 		query.setParameter("customerObj", customerObj);
+		query.setParameter("sdate", sdate);
+		query.setParameter("edate", edate);
+		
 		
 		List<Product> productLists=query.getResultList();
 		

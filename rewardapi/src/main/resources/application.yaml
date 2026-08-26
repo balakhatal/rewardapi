@@ -1,17 +1,16 @@
 spring:
   application:
     name: rewardapi
-    
+       
+  h2:
+    console:
+      enabled: true
   datasource:
-    url: jdbc:mysql://localhost:3306/assignment?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: root
-    password: root
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    
+        url: jdbc:h2:file:C:/h2db/rewardapi;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
+        driverClassName: org.h2.Driver
+        username: sa
+        password: root
   jpa:
-    hibernate:
+   hibernate:
       ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQL8Dialect
+   database-platform: org.hibernate.dialect.H2Dialect

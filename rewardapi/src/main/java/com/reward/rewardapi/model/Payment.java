@@ -13,7 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="payment")
+@Table(name = "payment")
 public class Payment implements Serializable {
 
 	/**
@@ -24,13 +24,13 @@ public class Payment implements Serializable {
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer p_id;
-	
+
 	private Date p_date;
-	
+
 	private String p_status;
-	
-	@ManyToOne(fetch = FetchType.LAZY) 
-	@JoinColumn(name = "pid")  
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "pid")
 	private Product product;
 
 	public Payment() {
@@ -82,8 +82,5 @@ public class Payment implements Serializable {
 	public String toString() {
 		return "Payment [p_id=" + p_id + ", p_date=" + p_date + ", p_status=" + p_status + ", product=" + product + "]";
 	}
-	
-	
-	
-	
+
 }

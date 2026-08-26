@@ -10,5 +10,4 @@ class RewardapiApplicationTests {
 	void contextLoads() {
 	}
 
-	
 }

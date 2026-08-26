@@ -12,11 +12,9 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
-@Table(name="customer")
+@Table(name = "customer")
 public class Customer implements Serializable {
-	
-	
-	
+
 	/**
 	 * 
 	 */
@@ -25,21 +23,19 @@ public class Customer implements Serializable {
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer cid;
-	
+
 	@NotNull
-	@NotEmpty(message="customer name must be present")
+	@NotEmpty(message = "customer name must be present")
 	private String cname;
-	
+
 	@NotNull
 	@PositiveOrZero(message = "The price must be zero or positive")
 	private Integer crewardpoints;
 
-	
 	public Customer() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-
 
 	public Customer(Integer cid, String cname, Integer crewardpoints) {
 		super();
@@ -48,45 +44,33 @@ public class Customer implements Serializable {
 		this.crewardpoints = crewardpoints;
 	}
 
-
 	public Integer getCid() {
 		return cid;
 	}
-
 
 	public void setCid(Integer cid) {
 		this.cid = cid;
 	}
 
-
 	public String getCname() {
 		return cname;
 	}
-
 
 	public void setCname(String cname) {
 		this.cname = cname;
 	}
 
-
 	public Integer getCrewardpoints() {
 		return crewardpoints;
 	}
-
 
 	public void setCrewardpoints(Integer crewardpoints) {
 		this.crewardpoints = crewardpoints;
 	}
 
-
 	@Override
 	public String toString() {
 		return "Customer [cid=" + cid + ", cname=" + cname + ", crewardpoints=" + crewardpoints + "]";
 	}
-
-
-
-
-	
 
 }

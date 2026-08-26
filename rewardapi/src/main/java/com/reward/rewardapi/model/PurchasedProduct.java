@@ -2,24 +2,20 @@ package com.reward.rewardapi.model;
 
 import java.util.Date;
 
-
 public class PurchasedProduct {
 
 	private String customerName;
-	
+
 	private Integer customerRewardPoints;
-	
+
 	private String productName;
-	
+
 	private Double productPrice;
-	
-    private Date paymentDate;
-	
+
+	private Date paymentDate;
+
 	private String paymentStatus;
 
-	
-	
-	
 	public PurchasedProduct() {
 		super();
 		// TODO Auto-generated constructor stub
@@ -90,8 +86,5 @@ public class PurchasedProduct {
 				+ ", productName=" + productName + ", productPrice=" + productPrice + ", paymentDate=" + paymentDate
 				+ ", paymentStatus=" + paymentStatus + "]";
 	}
-	
-	
-	
-	
+
 }

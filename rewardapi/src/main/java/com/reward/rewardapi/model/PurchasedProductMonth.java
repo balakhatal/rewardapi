@@ -3,22 +3,23 @@ package com.reward.rewardapi.model;
 import java.util.List;
 
 public class PurchasedProductMonth {
-	
-    private String customerName;
-	
-	private Integer customerRewardPoints;
 
-	private List<Product> productList;
+	private String customerName;
+
+	private Integer customerTotalRewardPoints;
+
+	private List<ProductList> productList;
 
 	public PurchasedProductMonth() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
 
-	public PurchasedProductMonth(String customerName, Integer customerRewardPoints, List<Product> productList) {
+	public PurchasedProductMonth(String customerName, Integer customerTotalRewardPoints,
+			List<ProductList> productList) {
 		super();
 		this.customerName = customerName;
-		this.customerRewardPoints = customerRewardPoints;
+		this.customerTotalRewardPoints = customerTotalRewardPoints;
 		this.productList = productList;
 	}
 
@@ -30,27 +31,26 @@ public class PurchasedProductMonth {
 		this.customerName = customerName;
 	}
 
-	public Integer getCustomerRewardPoints() {
-		return customerRewardPoints;
+	public Integer getCustomerTotalRewardPoints() {
+		return customerTotalRewardPoints;
 	}
 
-	public void setCustomerRewardPoints(Integer customerRewardPoints) {
-		this.customerRewardPoints = customerRewardPoints;
+	public void setCustomerTotalRewardPoints(Integer customerTotalRewardPoints) {
+		this.customerTotalRewardPoints = customerTotalRewardPoints;
 	}
 
-	public List<Product> getProductList() {
+	public List<ProductList> getProductList() {
 		return productList;
 	}
 
-	public void setProductList(List<Product> productList) {
+	public void setProductList(List<ProductList> productList) {
 		this.productList = productList;
 	}
 
 	@Override
 	public String toString() {
-		return "PurchasedProductMonth [customerName=" + customerName + ", customerRewardPoints=" + customerRewardPoints
-				+ ", productList=" + productList + "]";
+		return "PurchasedProductMonth [customerName=" + customerName + ", customerTotalRewardPoints="
+				+ customerTotalRewardPoints + ", productList=" + productList + "]";
 	}
-	
-	
+
 }

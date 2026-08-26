@@ -17,7 +17,7 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name="product")
+@Table(name = "product")
 public class Product implements Serializable {
 
 	/**
@@ -28,36 +28,33 @@ public class Product implements Serializable {
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer pid;
-	
-	@NotEmpty(message="product name should present")
+
+	@NotEmpty(message = "product name should present")
 	private String pname;
-	
+
 	@NotNull
 	private String pdesc;
-	
+
 	@NotNull
 	private Date pdate;
-	
 
 	@NotNull
 	private Double pprice;
-	
+
 	@NotNull
 	private Integer pqty;
-	
-	 @JsonIgnore
-	 @ManyToOne(fetch = FetchType.LAZY) 
-	 @JoinColumn(name = "cid")  
-	 private Customer customer;
- 	
-	 private Integer earnedPoints;
 
+	@JsonIgnore
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "cid")
+	private Customer customer;
+
+	private Integer earnedPoints;
 
 	public Product() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-
 
 	public Product(Integer pid, String pname, String pdesc, Date pdate, Double pprice, Integer pqty, Customer customer,
 			Integer earnedPoints) {
@@ -72,86 +69,69 @@ public class Product implements Serializable {
 		this.earnedPoints = earnedPoints;
 	}
 
-
 	public Integer getPid() {
 		return pid;
 	}
-
 
 	public void setPid(Integer pid) {
 		this.pid = pid;
 	}
 
-
 	public String getPname() {
 		return pname;
 	}
-
 
 	public void setPname(String pname) {
 		this.pname = pname;
 	}
 
-
 	public String getPdesc() {
 		return pdesc;
 	}
-
 
 	public void setPdesc(String pdesc) {
 		this.pdesc = pdesc;
 	}
 
-
 	public Date getPdate() {
 		return pdate;
 	}
-
 
 	public void setPdate(Date pdate) {
 		this.pdate = pdate;
 	}
 
-
 	public Double getPprice() {
 		return pprice;
 	}
-
 
 	public void setPprice(Double pprice) {
 		this.pprice = pprice;
 	}
 
-
 	public Integer getPqty() {
 		return pqty;
 	}
-
 
 	public void setPqty(Integer pqty) {
 		this.pqty = pqty;
 	}
 
-
 	public Customer getCustomer() {
 		return customer;
 	}
-
 
 	public void setCustomer(Customer customer) {
 		this.customer = customer;
 	}
 
-
 	public Integer getEarnedPoints() {
 		return earnedPoints;
 	}
 
-
 	public void setEarnedPoints(Integer earnedPoints) {
 		this.earnedPoints = earnedPoints;
 	}
-
 
 	@Override
 	public String toString() {
@@ -159,10 +139,4 @@ public class Product implements Serializable {
 				+ pprice + ", pqty=" + pqty + ", customer=" + customer + ", earnedPoints=" + earnedPoints + "]";
 	}
 
-    
-
-	
-
-	
-	
 }

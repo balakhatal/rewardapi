@@ -7,11 +7,9 @@ import org.springframework.stereotype.Repository;
 import com.reward.rewardapi.model.Customer;
 
 @Repository
-public interface CustomerDao extends JpaRepository<Customer, Integer>{
+public interface CustomerDao extends JpaRepository<Customer, Integer> {
 
 	@Query("SELECT c FROM Customer c WHERE c.cname = :cname")
 	Customer findCustomerByName(String cname);
-
-	
 
 }

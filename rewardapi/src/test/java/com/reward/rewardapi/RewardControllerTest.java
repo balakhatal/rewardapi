@@ -109,10 +109,10 @@ public class RewardControllerTest {
 		HttpEntity<?> product = new HttpEntity<>(prod, headers);
 
 		ResponseEntity<PurchasedProductMonth> response = restTemplate.exchange(
-				createURLWithPort("/rewardpointsPerMonth/pankaj/2026-07-21/2026-08-26"), HttpMethod.GET, product,
+				createURLWithPort("/rewardpointsPerMonth/2026-07-21/2026-08-26"), HttpMethod.GET, product,
 				PurchasedProductMonth.class);
 
-		assertEquals("pankaj", response.getBody().getCustomerName());
+		assertEquals(prod.getCustomerName(), response.getBody().getCustomerName());
 
 	}
 

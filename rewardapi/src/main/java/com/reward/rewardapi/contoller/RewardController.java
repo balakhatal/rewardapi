@@ -20,9 +20,7 @@ import com.reward.rewardapi.model.Payment;
 import com.reward.rewardapi.model.Product;
 import com.reward.rewardapi.model.PurchasedProduct;
 import com.reward.rewardapi.model.PurchasedProductMonth;
-import com.reward.rewardapi.service.CustomerService;
-import com.reward.rewardapi.service.PaymentService;
-import com.reward.rewardapi.service.ProductService;
+import com.reward.rewardapi.service.RewardService;
 
 import jakarta.validation.Valid;
 
@@ -30,66 +28,53 @@ import jakarta.validation.Valid;
 public class RewardController {
 
 	@Autowired
-	private CustomerService customerService;
-
-	@Autowired
-	private ProductService productService;
-
-	@Autowired
-	private PaymentService paymentService;
-
-	static Integer rewardpoints = 0;
-
-	static Integer rewardpointsDay = 0;
+	private RewardService rewardService;
 
 	@PostMapping("/addCustomer")
 	public ResponseEntity<?> addCustomer(@Valid @RequestBody Customer customer, BindingResult bindingResult) {
 
-		return customerService.addCustomer(customer, bindingResult);
+		return rewardService.addCustomer(customer, bindingResult);
 
 	}
 
 	@PostMapping("/createProduct")
 	public ResponseEntity<?> createProduct(@Valid @RequestBody Product product, BindingResult bindingResult) {
 
-		return productService.createProduct(product, bindingResult);
+		return rewardService.createProduct(product, bindingResult);
 
 	}
 
 	@GetMapping("/purchaseProduct/{cname}/{pname}")
 	public ResponseEntity<PurchasedProduct> purchaseProduct(@PathVariable String cname, @PathVariable String pname) {
 
-		Customer customerObj = customerService.findCustomerByName(cname);
+		Customer customerObj = rewardService.findCustomerByName(cname);
 
-		Product productObj = productService.findProductByName(pname);
+		Product productObj = rewardService.findProductByName(pname);
 
-		customerService.calculateRewardPoints(rewardpoints, rewardpointsDay, customerObj, productObj);
+		rewardService.calculateRewardPoints(customerObj, productObj);
 
-		Customer updateCustomer = customerService.updateCutomerById(customerObj);
+		Customer updateCustomer = rewardService.updateCutomerById(customerObj);
 
-		Product updateProduct = productService.updateProductById(productObj, updateCustomer.getCid());
+		Product updateProduct = rewardService.updateProductById(productObj, updateCustomer.getCid());
 
-		Payment paymentObj = paymentService.insertPayment(productObj);
+		Payment paymentObj = rewardService.insertPayment(productObj);
 
-		PurchasedProduct purchasedProduct = productService.addPurchaseProduct(updateCustomer, updateProduct,
-				paymentObj);
+		PurchasedProduct purchasedProduct = rewardService.addPurchaseProduct(updateCustomer, updateProduct, paymentObj);
 
 		return new ResponseEntity<PurchasedProduct>(purchasedProduct, HttpStatusCode.valueOf(200));
 	}
 
-	@GetMapping("/rewardpointsPerMonth/{cname}/{startDate}/{endDate}")
-	public ResponseEntity<PurchasedProductMonth> RewardsPerMonth(@PathVariable String cname,
-			@PathVariable String startDate, @PathVariable String endDate) throws ParseException {
-		Customer customerObj = customerService.findCustomerByName(cname);
+	@GetMapping("/rewardpointsPerMonth/{startDate}/{endDate}")
+	public ResponseEntity<?> RewardsPerMonth(@PathVariable String startDate, @PathVariable String endDate)
+			throws ParseException {
 
-		HashMap<Integer, Date> parsedDate = customerService.parseDate(startDate, endDate);
+		HashMap<Integer, Date> parsedDate = rewardService.parseDate(startDate, endDate);
 
-		List<Product> productObj = productService.findProductByCustomerNameAndStartDateAndEndDate(customerObj,
-				parsedDate);
+		List<Product> productObj = rewardService.findProductByStartDateAndEndDate(parsedDate);
 
-		PurchasedProductMonth purchasedProduct = productService.addPurchasedProductMonth(customerObj, productObj);
+		List<PurchasedProductMonth> purchasedProduct = rewardService.addPurchasedProductMonth(productObj);
 
-		return new ResponseEntity<PurchasedProductMonth>(purchasedProduct, HttpStatusCode.valueOf(200));
+		return new ResponseEntity<List<PurchasedProductMonth>>(purchasedProduct, HttpStatusCode.valueOf(200));
 
 	}
 
